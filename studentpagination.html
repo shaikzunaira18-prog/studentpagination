@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Pagination</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        button {
+            margin: 5px;                                              
+        } 
+    </style>
+</head>
+<body>
+
+<h2>Student Records</h2>
+
+<ul id="studentList"></ul>
+
+<button onclick="previousPage()">Previous</button>
+<span id="pageInfo"></span>
+<button onclick="nextPage()">Next</button>
+
+<script>
+    let students = [];
+    for (let i = 1; i <= 50; i++) {
+        students.push("Student " + i);
+    }
+
+    let currentPage = 1;        
+    let recordsPerPage = 10;    
+
+    function displayStudents() {
+        let list = document.getElementById("studentList");
+        list.innerHTML = "";
+
+        let startIndex = (currentPage - 1) * recordsPerPage;
+        let endIndex = startIndex + recordsPerPage;
+
+        let pageStudents = students.slice(startIndex, endIndex);
+
+        pageStudents.forEach(function(student) {
+            let li = document.createElement("li");
+            li.textContent = student;
+            list.appendChild(li);
+        });
+
+        document.getElementById("pageInfo").innerText =
+            "Page " + currentPage;
+    }
+
+    function nextPage() {
+        if (currentPage < Math.ceil(students.length / recordsPerPage)) {
+            currentPage++;
+            displayStudents();
+        }
+    }
+
+    function previousPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            displayStudents();
+        }
+    }
+
+    // Initial display
+    displayStudents();
+</script>
+
+</body>
+</html>
